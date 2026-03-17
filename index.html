@@ -190,6 +190,28 @@ body.dark-mode input, body.dark-mode select{border-color:#444;}
             </form>
         </div>
     </div>
+
+    <div class="info-box" style="margin-top: 30px;">
+        <h3 class="section-title"><i class="fas fa-stethoscope"></i> আমাদের সেবাসমূহ</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+            <div style="padding: 15px; border: 1px solid rgba(10,76,138,0.1); border-radius: 12px; text-align: center; background: rgba(10, 76, 138, 0.03);">
+                <i class="fas fa-user-md" style="font-size: 24px; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4 style="font-size: 0.9rem;">মানসিক রোগ পরামর্শ</h4>
+            </div>
+            <div style="padding: 15px; border: 1px solid rgba(10,76,138,0.1); border-radius: 12px; text-align: center; background: rgba(10, 76, 138, 0.03);">
+                <i class="fas fa-brain" style="font-size: 24px; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4 style="font-size: 0.9rem;">মাথাব্যথা ও নিউরোলজি</h4>
+            </div>
+            <div style="padding: 15px; border: 1px solid rgba(10,76,138,0.1); border-radius: 12px; text-align: center; background: rgba(10, 76, 138, 0.03);">
+                <i class="fas fa-capsules" style="font-size: 24px; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4 style="font-size: 0.9rem;">মাদকাসক্তি নিরাময়</h4>
+            </div>
+            <div style="padding: 15px; border: 1px solid rgba(10,76,138,0.1); border-radius: 12px; text-align: center; background: rgba(10, 76, 138, 0.03);">
+                <i class="fas fa-smile" style="font-size: 24px; color: var(--primary-color); margin-bottom: 10px;"></i>
+                <h4 style="font-size: 0.9rem;">শিশু-কিশোর মানসিক যত্ন</h4>
+            </div>
+        </div>
+    </div>
 </div>
 
 <a href="https://wa.me/8801819992556" class="whatsapp-float" target="_blank">
@@ -200,14 +222,12 @@ body.dark-mode input, body.dark-mode select{border-color:#444;}
 const BOT_TOKEN = '8668602739:AAFq_95IbzX8kRNmZwFrHgb6xSwerrX9KMA';
 const CHAT_ID = '8073255311'; 
 
-// আজকের আগের তারিখ ব্লক করা
 const datePicker = document.getElementById('appointmentDate');
 datePicker.min = new Date().toISOString().split("T")[0];
 
-// শুক্রবার ব্লক করার স্ক্রিপ্ট
 datePicker.addEventListener('input', function() {
     const day = new Date(this.value).getUTCDay();
-    if([4].includes(day)){ // UTC তে ৪ হলো শুক্রবারের ইন্ডেক্স
+    if([4].includes(day)){ 
         alert('দুঃখিত বস, শুক্রবার চেম্বার বন্ধ থাকে। অন্য দিন সিলেক্ট করুন।');
         this.value = '';
     }
