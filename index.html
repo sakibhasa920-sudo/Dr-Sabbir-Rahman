@@ -227,8 +227,8 @@ datePicker.min = new Date().toISOString().split("T")[0];
 
 datePicker.addEventListener('input', function() {
     const day = new Date(this.value).getUTCDay();
-    if([4].includes(day)){ 
-        alert('দুঃখিত বস, শুক্রবার চেম্বার বন্ধ থাকে। অন্য দিন সিলেক্ট করুন।');
+    if([5].includes(day)){ 
+        alert('দুঃখিত স্যার, শুক্রবার চেম্বার বন্ধ থাকে। অন্য দিন সিলেক্ট করুন।');
         this.value = '';
     }
 });
