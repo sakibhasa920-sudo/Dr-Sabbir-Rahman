@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prof. Dr. Md. Sabbir Rahman | Lab Science Web</title>
+
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2865/2865806.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+:root {
+--primary-color:#0a4c8a;
+--accent-color:#63a4ff;
+--bg-light:#f4f7f6;
+--card-light:#ffffff;
+--text-light:#333;
+--bg-dark:#0f172a;
+--card-dark:#1e293b;
+--text-dark:#f1f5f9;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{background:var(--bg-light);color:var(--text-light);transition:0.4s;padding:20px;}
+body.dark-mode{background:var(--bg-dark);color:var(--text-dark);}
+
+.container{max-width:1000px;margin:40px auto;}
+
+.profile-card{
+display:flex;
+align-items:center;
+gap:40px;
+background:var(--card-light);
+border-radius:24px;
+padding:40px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+margin-bottom:30px;
+transition:0.4s;
+}
+
+body.dark-mode .profile-card{background:var(--card-dark);box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+
+.profile-photo img{
+width:180px;
+height:180px;
+border-radius:50%;
+border:4px solid var(--primary-color);
+object-fit:cover;
+transition:0.4s;
+cursor:pointer;
+}
+
+.profile-photo img:hover{transform:scale(1.1) rotate(3deg);}
+
+.details h1{color:var(--primary-color);font-size:1.8rem;margin-bottom:5px;}
+body.dark-mode .details h1{color:var(--accent-color);}
+
+.main-degree{font-size:1.2rem;font-weight:700;color:var(--accent-color);margin-bottom:15px;}
+
+.expertise-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+
+.expertise-tags span{
+background:rgba(10,76,138,0.1);
+border:1px solid var(--primary-color);
+padding:5px 12px;
+border-radius:20px;
+font-size:0.85rem;
+font-weight:600;
+}
+
+body.dark-mode .expertise-tags span{background:rgba(255,255,255,0.05);color:#fff;}
+
+.experience-badge{
+background:linear-gradient(135deg,var(--primary-color),#1e293b);
+color:white;
+padding:15px;
+border-radius:12px;
+font-size:0.9rem;
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+
+.info-box{background:var(--card-light);padding:25px;border-radius:20px;box-shadow:0 6px 15px rgba(0,0,0,0.08);}
+body.dark-mode .info-box{background:var(--card-dark);}
+
+.section-title{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--primary-color);font-weight:600;}
+body.dark-mode .section-title{color:var(--accent-color);}
+
+.info-list{list-style:none;padding:0;}
+.info-list li{padding:8px 0;display:flex;align-items:center;gap:10px;font-size:0.95rem;}
+.info-list i{color:var(--primary-color);width:20px;text-align:center;}
+body.dark-mode .info-list i{color:var(--accent-color);}
+
+.map-container{margin-top:15px;border-radius:15px;overflow:hidden;border:1px solid #ddd;height:220px;}
+
+.form-group{margin-bottom:15px;}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;background:transparent;color:inherit;}
+body.dark-mode input, body.dark-mode select{border-color:#444;}
+
+.btn{background:var(--primary-color);color:white;padding:14px;border:none;border-radius:10px;cursor:pointer;width:100%;font-weight:bold;transition:0.3s;}
+.btn:hover{transform:translateY(-2px);opacity:0.9;}
+
+.dark-toggle{position:fixed;top:20px;right:20px;padding:10px 15px;border-radius:20px;cursor:pointer;z-index:1000;background:var(--primary-color);color:white;border:none;}
+
+.whatsapp-float{position:fixed;bottom:30px;right:30px;background:#25d366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:1000;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+
+@media(max-width:768px){.profile-card{flex-direction:column;text-align:center;}.expertise-tags{justify-content:center;}}
+</style>
+</head>
+
+<body>
+
+<button class="dark-toggle" id="modeBtn">🌙 Dark Mode</button>
+
+<div class="container">
+    <div class="profile-card">
+        <div class="profile-photo">
+            <img src="sabbir.jpg" alt="Prof. Dr. Md. Sabbir Rahman">
+        </div>
+        <div class="details">
+            <h1>PROF. DR. MD. SABBIR RAHMAN</h1>
+            <p class="main-degree">MBBS, DPM (DU)</p>
+            <div class="expertise-tags">
+                <span><i class="fas fa-brain"></i> Psychiatrist</span>
+                <span><i class="fas fa-nerve"></i> Neurologist</span>
+                <span><i class="fas fa-pills"></i> Drug Addiction Specialist</span>
+                <span><i class="fas fa-child"></i> Child Psychiatrist</span>
+                <span><i class="fas fa-heart"></i> Psychosexual Therapist</span>
+            </div>
+            <div class="experience-badge">
+                <i class="fas fa-award"></i>
+                <span>Former Professor & Head, Dept. of Psychiatry, SSMC & Mitford Hospital</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-box">
+            <h3 class="section-title"><i class="fas fa-phone"></i> Contact & Location</h3>
+            <ul class="info-list">
+                <li><i class="fas fa-phone-alt"></i> +880248122050</li>
+                <li><i class="fas fa-phone-alt"></i> +8801819992556</li>
+                <li><i class="fas fa-envelope"></i> info@labsciencebd.com</li>
+                <li>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <a href="https://maps.google.com/?q=Lab+Science+Diagnostics+153/1+Green+Road+Dhaka" target="_blank" style="text-decoration:none;color:inherit;">
+                        153/1, Green Road, Dhanmondi, Dhaka-1205
+                    </a>
+                </li>
+            </ul>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.127884146114!2d90.3840140751145!3d23.74281318854443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b9d62b0573%3A0xd843b7e559300138!2sLab%20Science%20Diagnostics!5e0!3m2!1sen!2sbd!4v1710000000000!5m2!1sen!2sbd" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3 class="section-title"><i class="fas fa-clock"></i> Visiting Hours</h3>
+            <ul class="info-list">
+                <li><i class="far fa-calendar-alt"></i> Sat - Wed: 5:00 PM - 9:00 PM</li>
+                <li><i class="far fa-calendar-alt"></i> Thursday: 5:00 PM - 8:00 PM</li>
+                <li style="color:#e74c3c;font-weight:bold;"><i class="fas fa-ban"></i> Friday: Closed</li>
+            </ul>
+            <p style="margin-top:10px;font-size:0.8rem;font-style:italic;">* Please confirm via phone before coming.</p>
+        </div>
+
+        <div class="info-box">
+            <h3 class="section-title"><i class="fas fa-calendar-check"></i> Book Appointment</h3>
+            <form id="appointmentForm">
+                <div class="form-group"><input type="text" id="userName" placeholder="Your Name" required></div>
+                <div class="form-group"><input type="number" id="userAge" placeholder="Age" min="1" max="120" required></div>
+                <div class="form-group"><input type="tel" id="userPhone" placeholder="Phone Number" pattern="\d{11}" required></div>
+                <div class="form-group"><input type="date" id="appointmentDate" required></div>
+                <div class="form-group">
+                    <select id="serviceType" required>
+                        <option value="">Select Service</option>
+                        <option value="Psychiatry">Psychiatry</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Psychosexual Therapy">Psychosexual Therapy</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<a href="https://wa.me/8801819992556" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+const BOT_TOKEN = '8668602739:AAFq_95IbzX8kRNmZwFrHgb6xSwerrX9KMA';
+const CHAT_ID = '8073255311'; 
+
+// আজকের আগের তারিখ ব্লক করা
+const datePicker = document.getElementById('appointmentDate');
+datePicker.min = new Date().toISOString().split("T")[0];
+
+// শুক্রবার ব্লক করার স্ক্রিপ্ট
+datePicker.addEventListener('input', function() {
+    const day = new Date(this.value).getUTCDay();
+    if([4].includes(day)){ // UTC তে ৪ হলো শুক্রবারের ইন্ডেক্স
+        alert('দুঃখিত বস, শুক্রবার চেম্বার বন্ধ থাকে। অন্য দিন সিলেক্ট করুন।');
+        this.value = '';
+    }
+});
+
+const modeBtn = document.getElementById('modeBtn');
+modeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    modeBtn.innerText = document.body.classList.contains('dark-mode') ? "☀️ Light Mode" : "🌙 Dark Mode";
+});
+
+document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('userName').value;
+    const age = document.getElementById('userAge').value;
+    const phone = document.getElementById('userPhone').value;
+    const date = document.getElementById('appointmentDate').value;
+    const service = document.getElementById('serviceType').value;
+
+    const message = `🚀 *নতুন বুকিং রিকোয়েস্ট*\n\n👤 নাম: ${name}\n🎂 বয়স: ${age}\n📞 ফোন: ${phone}\n📅 অ্যাপয়েন্টমেন্ট তারিখ: ${date}\n🩺 সার্ভিস: ${service}\n🕒 রিকোয়েস্টের সময়: ${new Date().toLocaleString('bn-BD')}`;
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'Markdown' })
+    })
+    .then(res => {
+        if(res.ok) {
+            alert('ধন্যবাদ স্যার! আপনার অনুরোধ সফলভাবে গ্রহণ করা হয়েছে। আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।');
+            this.reset();
+        } else {
+            alert('ত্রুটি! চ্যাট আইডিটি ঠিক আছে কি না চেক করুন।');
+        }
+    })
+    .catch(() => alert('ইন্টারনেট কানেকশন চেক করুন।'));
+});
+</script>
+
+</body>
+</html>
